@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
     id("com.google.gms.google-services")
 }
 
@@ -69,5 +70,13 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:34.14.0"))
 
     implementation("com.google.firebase:firebase-analytics")
+
+    //Room (base de datos local sobre SQLite)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
+    //ViewModel para Compose
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 
 }

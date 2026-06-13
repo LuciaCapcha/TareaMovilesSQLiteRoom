@@ -8,13 +8,14 @@ import com.example.uesanapp.presentation.auth.LoginScreen
 import com.example.uesanapp.presentation.auth.RegisterScreen
 import com.example.uesanapp.presentation.home.HomeScreen
 import com.example.uesanapp.presentation.permissions.GalleryPermissionsScreen
+import com.example.uesanapp.presentation.rating.RatingScreen
 
 @Composable
 fun AppNavGraph(){
     val navController = rememberNavController()
 
     NavHost(navController = navController,
-            startDestination = "register"){
+        startDestination = "register"){
         composable("register"){ RegisterScreen(navController) }
         composable("login"){ LoginScreen(navController) }
         composable("home"){
@@ -25,6 +26,11 @@ fun AppNavGraph(){
         composable("permissions"){
             DrawerScaffold(navController) {
                 GalleryPermissionsScreen()
+            }
+        }
+        composable("rating"){
+            DrawerScaffold(navController) {
+                RatingScreen()
             }
         }
     }

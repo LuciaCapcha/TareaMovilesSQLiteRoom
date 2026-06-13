@@ -20,15 +20,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import androidx.navigation.NavHostController
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DrawerScaffold(navController: NavController,
-                   content: @Composable () -> Unit) {
+fun DrawerScaffold(
+    navController: NavController,
+    content: @Composable () -> Unit
+) {
 
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -39,7 +40,6 @@ fun DrawerScaffold(navController: NavController,
             ModalDrawerSheet {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text("Menu principal", modifier = Modifier.padding(16.dp))
-                //Home
                 NavigationDrawerItem(
                     label = { Text("Home") },
                     selected = false,
@@ -47,7 +47,6 @@ fun DrawerScaffold(navController: NavController,
                         navController.navigate("home")
                     }
                 )
-                //Permisions
                 NavigationDrawerItem(
                     label = { Text("Permissions") },
                     selected = false,
@@ -55,38 +54,35 @@ fun DrawerScaffold(navController: NavController,
                         navController.navigate("permissions")
                     }
                 )
-                //Permisions
                 NavigationDrawerItem(
-                    label = { Text("Favorites") },
+                    label = { Text("Calificaciones") },
                     selected = false,
                     onClick = {
-                        navController.navigate("favorites")
+                        navController.navigate("rating")
                     }
                 )
             }
         }
-    ){
+    ) {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("UESAN App")},
+                    title = { Text("UESAN App") },
                     navigationIcon = {
                         IconButton(
                             onClick = {
                                 scope.launch { drawerState.open() }
                             }
-                        ){
+                        ) {
                             Icon(Icons.Default.Menu, contentDescription = "Menu")
-                        }})
+                        }
+                    }
+                )
             }
-        ){
-            paddingValues ->
-            Box(modifier = Modifier.padding(paddingValues)){
+        ) { paddingValues ->
+            Box(modifier = Modifier.padding(paddingValues)) {
                 content()
             }
         }
     }
-
-
-
 }
